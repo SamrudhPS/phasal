@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Agritech solutions: smart farming insights, weather, and crop recommendations.">
+	<title>Phasal.ai | Smarter Farming</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><text y='1em' font-size='96'>🌱</text></svg>">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-row">
+			<a href="#home" class="logo">Phasal.ai</a>
+			<nav class="nav" aria-label="Primary">
+				<a href="#soil-test">🌱 Start Journey</a>
+				<a href="#harvesting">🌽 Harvesting</a>
+				<a href="#b2b-market">🏢 B2B Market</a>
+				<a href="#crop-grading">📋 Quality Grading</a>
+				<a href="#profit-tracker">💰 Profit Analysis</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="home">
+		<section class="hero">
+			<div class="container">
+				<div class="hero-content">
+					<h1>Complete Farming Journey Platform</h1>
+					<p>From soil testing to profit maximization - your complete agricultural companion</p>
+					<div class="hero-actions">
+						<a href="#soil-test" class="btn primary">Start Your Journey</a>
+						<a href="#features" class="btn secondary">Learn More</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- Soil Testing Chatbot Section -->
+		<section id="soil-test" class="section">
+			<div class="container">
+				<h2 class="section-title">Soil Testing Assistant</h2>
+				<p class="section-subtitle">Get personalized crop recommendations based on your soil test results</p>
+				<div class="chatbot-container">
+					<div class="chatbot-header">
+						<div class="chatbot-avatar">🌱</div>
+						<div class="chatbot-info">
+							<h3>FasalSaathi</h3>
+							<span class="status">Online</span>
+						</div>
+					</div>
+					<div class="chatbot-messages" id="chatbot-messages">
+						<div class="message bot-message">
+							<p>Hello! I'm here to help you choose the best crops for your soil. Let's start with your soil test results. What's your soil pH level?</p>
+						</div>
+					</div>
+					<div class="chatbot-input-container">
+						<input type="text" id="chatbot-input" placeholder="Enter your soil test data..." autocomplete="off">
+						<button id="chatbot-send" class="btn primary">Send</button>
+					</div>
+					<div class="chatbot-actions">
+						<button class="btn secondary" id="restart-chat">Restart Test</button>
+						<button class="btn secondary" id="view-recommendations" style="display: none;">View Recommendations</button>
+					</div>
+				</div>
+				<div class="recommendations-panel" id="recommendations-panel" style="display: none;">
+					<h3>Recommended Crops for Your Soil</h3>
+					<div class="crop-recommendations" id="crop-recommendations"></div>
+				</div>
+			</div>
+		</section>
+
+
+		<!-- Harvesting Section -->
+		<section id="harvesting" class="section alt">
+			<div class="container">
+				<h2 class="section-title">Harvesting & Post-Harvest</h2>
+				<p class="section-subtitle">Manage your harvest and choose your selling strategy</p>
+				<div class="harvesting-container">
+					<div class="harvest-options">
+						<h3>Choose Your Selling Strategy</h3>
+						<div class="strategy-cards">
+							<div class="strategy-card" onclick="showB2BOption()">
+								<div class="strategy-icon">🏢</div>
+								<h4>B2B Direct Selling</h4>
+								<p>Sell directly to businesses, restaurants, and retailers</p>
+								<ul>
+									<li>Higher profit margins</li>
+									<li>Direct relationships</li>
+									<li>Real-time demand updates</li>
+								</ul>
+								<button class="btn primary">Choose B2B</button>
+							</div>
+							<div class="strategy-card" onclick="showAPMCOption()">
+								<div class="strategy-icon">🏛️</div>
+								<h4>APMC Yard Selling</h4>
+								<p>Sell through Agricultural Produce Market Committee</p>
+								<ul>
+									<li>Quality grading & certification</li>
+									<li>Guaranteed market access</li>
+									<li>Price discovery</li>
+								</ul>
+								<button class="btn primary">Choose APMC</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- B2B Marketplace Section -->
+		<section id="b2b-market" class="section">
+			<div class="container">
+				<h2 class="section-title">B2B Marketplace</h2>
+				<p class="section-subtitle">Sell directly to businesses with real-time demand updates</p>
+				<div class="b2b-container">
+					<div class="demand-updates">
+						<h3>Current Company Demand</h3>
+						<div class="demand-cards" id="demand-cards">
+							<!-- Demand cards will be populated here -->
+						</div>
+						<button class="btn secondary" id="refresh-demand">Refresh Demand</button>
+					</div>
+					<div class="b2b-selling">
+						<h3>List Your Produce</h3>
+						<form id="b2b-listing-form" class="form">
+							<div class="form-row">
+								<label for="b2b-crop">Crop/Vegetable</label>
+								<select id="b2b-crop" name="crop" required>
+									<option value="">Select crop</option>
+									<option value="rice">Rice</option>
+									<option value="wheat">Wheat</option>
+									<option value="maize">Maize</option>
+									<option value="tomato">Tomato</option>
+									<option value="onion">Onion</option>
+									<option value="potato">Potato</option>
+									<option value="other">Other</option>
+								</select>
+							</div>
+							<div class="form-row">
+								<label for="b2b-quantity">Available Quantity (kg)</label>
+								<input type="number" id="b2b-quantity" name="quantity" min="0" step="0.1" required>
+							</div>
+							<div class="form-row">
+								<label for="b2b-price">Your Price (₹/kg)</label>
+								<input type="number" id="b2b-price" name="price" min="0" step="0.01" required>
+							</div>
+							<div class="form-row">
+								<label for="b2b-quality">Quality Grade</label>
+								<select id="b2b-quality" name="quality" required>
+									<option value="">Select grade</option>
+									<option value="premium">Premium (A+)</option>
+									<option value="high">High (A)</option>
+									<option value="standard">Standard (B)</option>
+									<option value="commercial">Commercial (C)</option>
+								</select>
+							</div>
+							<div class="form-row">
+								<label for="b2b-organic">Farming Type</label>
+								<select id="b2b-organic" name="organic" required>
+									<option value="">Select type</option>
+									<option value="organic">Organic Certified</option>
+									<option value="natural">Natural Farming</option>
+									<option value="conventional">Conventional</option>
+								</select>
+							</div>
+							<button type="submit" class="btn primary">List for B2B Sale</button>
+						</form>
+					</div>
+					<div class="b2b-listings">
+						<h3>Your Active Listings</h3>
+						<div class="listings-container" id="b2b-listings">
+							<p class="no-listings">No active listings yet</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Crop Grading Section -->
+		<section id="crop-grading" class="section alt">
+			<div class="container">
+				<h2 class="section-title">Crop Quality Grading</h2>
+				<p class="section-subtitle">Upload photos of your crops for automated quality assessment and grading</p>
+				<div class="grading-container">
+					<div class="upload-area" id="upload-area">
+						<div class="upload-content">
+							<div class="upload-icon">📸</div>
+							<h3>Upload Crop Photos</h3>
+							<p>Drag & drop images or click to browse</p>
+							<input type="file" id="crop-images" multiple accept="image/*" style="display: none;">
+							<button class="btn primary" onclick="document.getElementById('crop-images').click()">Choose Images</button>
+						</div>
+					</div>
+					<div class="grading-results" id="grading-results" style="display: none;">
+						<h3>Grading Results</h3>
+						<div class="grade-cards" id="grade-cards"></div>
+						<div class="certificate-actions">
+							<button class="btn primary" id="download-quality-cert">Download Quality Certificate</button>
+							<button class="btn secondary" id="download-organic-cert">Download Organic Certificate</button>
+							<button class="btn secondary" id="download-eco-cert">Download Eco-Farming Certificate</button>
+						</div>
+					</div>
+					<div class="grading-standards">
+						<h3>Grading Standards</h3>
+						<div class="standards-grid">
+							<div class="standard-card">
+								<div class="grade-badge grade-a">A+</div>
+								<h4>Premium Grade</h4>
+								<p>Excellent quality, uniform size, no defects</p>
+							</div>
+							<div class="standard-card">
+								<div class="grade-badge grade-b">A</div>
+								<h4>High Grade</h4>
+								<p>Good quality, minor variations acceptable</p>
+							</div>
+							<div class="standard-card">
+								<div class="grade-badge grade-c">B</div>
+								<h4>Standard Grade</h4>
+								<p>Average quality, some variations present</p>
+							</div>
+							<div class="standard-card">
+								<div class="grade-badge grade-d">C</div>
+								<h4>Commercial Grade</h4>
+								<p>Lower quality, significant variations</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Profit Tracking Section -->
+		<section id="profit-tracker" class="section">
+			<div class="container">
+				<h2 class="section-title">Profit Calculator</h2>
+				<p class="section-subtitle">Calculate your farming profit: Production Cost vs Selling Revenue</p>
+				<div class="profit-dashboard">
+					<div class="profit-summary">
+						<div class="summary-card">
+							<h3>Production Cost</h3>
+							<span class="amount" id="production-cost">₹0</span>
+							<small>Seeds + Chemicals + Other</small>
+						</div>
+						<div class="summary-card">
+							<h3>Transportation Cost</h3>
+							<span class="amount" id="transportation-cost-display">₹0</span>
+							<small>Distance × Rate per km</small>
+						</div>
+						<div class="summary-card">
+							<h3>Total Investment</h3>
+							<span class="amount" id="total-investment">₹0</span>
+							<small>Production + Transportation</small>
+						</div>
+						<div class="summary-card">
+							<h3>Best Selling Revenue</h3>
+							<span class="amount" id="best-selling-revenue">₹0</span>
+							<small>Highest APMC price × Yield</small>
+						</div>
+						<div class="summary-card">
+							<h3>Net Profit</h3>
+							<span class="amount profit" id="net-profit">₹0</span>
+							<small>Revenue - Total Investment</small>
+						</div>
+						<div class="summary-card">
+							<h3>Profit Margin</h3>
+							<span class="amount" id="profit-margin">0%</span>
+							<small>Profit as % of investment</small>
+						</div>
+					</div>
+					
+					<div class="profit-inputs">
+						<div class="input-section">
+							<h3>Enter Your Details</h3>
+							<form id="profit-calculator-form" class="form">
+								<div class="form-row">
+									<label for="crop-type">Crop Type</label>
+									<select id="crop-type" name="crop" required>
+										<option value="">Select crop</option>
+										<option value="rice">Rice</option>
+										<option value="wheat">Wheat</option>
+										<option value="maize">Maize</option>
+										<option value="cotton">Cotton</option>
+										<option value="sugarcane">Sugarcane</option>
+										<option value="other">Other</option>
+									</select>
+								</div>
+								<div class="form-row">
+									<label for="yield-amount">Expected Yield (kg)</label>
+									<input type="number" id="yield-amount" name="yield" min="0" step="0.1" placeholder="0" required>
+								</div>
+								<div class="form-row">
+									<label for="seeds-cost">Seeds Cost (₹)</label>
+									<input type="number" id="seeds-cost" name="seeds" min="0" step="0.01" placeholder="0.00" required>
+								</div>
+								<div class="form-row">
+									<label for="chemicals-cost">Chemicals Cost (₹)</label>
+									<input type="number" id="chemicals-cost" name="chemicals" min="0" step="0.01" placeholder="0.00" required>
+								</div>
+								<div class="form-row">
+									<label for="other-costs">Other Costs (₹)</label>
+									<input type="number" id="other-costs" name="other" min="0" step="0.01" placeholder="0.00" required>
+								</div>
+								<div class="form-row">
+									<label for="distance-to-apmc">Distance to Nearest APMC (km)</label>
+									<input type="number" id="distance-to-apmc" name="distance" min="0" step="0.1" placeholder="0" required>
+								</div>
+								<div class="form-row">
+									<label for="vehicle-type">Vehicle Type</label>
+									<select id="vehicle-type" name="vehicle" required>
+										<option value="">Select vehicle</option>
+										<option value="truck">Truck (₹15/km)</option>
+										<option value="tractor">Tractor (₹8/km)</option>
+										<option value="mini-truck">Mini Truck (₹12/km)</option>
+										<option value="custom">Custom Rate</option>
+									</select>
+								</div>
+								<div class="form-row" id="custom-rate-row" style="display: none;">
+									<label for="transport-rate">Custom Transport Rate (₹/km)</label>
+									<input type="number" id="transport-rate" name="rate" min="0" step="0.01" placeholder="0.00">
+								</div>
+								<button type="submit" class="btn primary">Calculate Profit Analysis</button>
+							</form>
+						</div>
+					</div>
+					
+					<div class="apmc-comparison" id="apmc-comparison">
+						<h3>APMC Yard Profit Analysis</h3>
+						<p class="muted">Enter your details above to see profit analysis for different APMC yards</p>
+						<div class="apmc-cards" id="apmc-cards">
+							<p class="no-data">Enter your farming details to see APMC profit analysis</p>
+						</div>
+					</div>
+					
+					<div class="cost-breakdown">
+						<h3>Production Cost Breakdown</h3>
+						<div class="breakdown-items" id="breakdown-items">
+							<div class="breakdown-item">
+								<span class="breakdown-label">Seeds</span>
+								<span class="breakdown-amount" id="seeds-breakdown">₹0</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Chemicals</span>
+								<span class="breakdown-amount" id="chemicals-breakdown">₹0</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Other Costs</span>
+								<span class="breakdown-amount" id="other-breakdown">₹0</span>
+							</div>
+							<div class="breakdown-item subtotal">
+								<span class="breakdown-label">Subtotal Production</span>
+								<span class="breakdown-amount" id="production-subtotal">₹0</span>
+							</div>
+						</div>
+					</div>
+					
+					<div class="transportation-breakdown">
+						<h3>Transportation Cost Breakdown</h3>
+						<div class="breakdown-items" id="transport-breakdown-items">
+							<div class="breakdown-item">
+								<span class="breakdown-label">Distance</span>
+								<span class="breakdown-amount" id="distance-display">0 km</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Rate per km</span>
+								<span class="breakdown-amount" id="rate-display">₹0</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Vehicle Type</span>
+								<span class="breakdown-amount" id="vehicle-display">-</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Crop Weight</span>
+								<span class="breakdown-amount" id="weight-display">0 kg</span>
+							</div>
+							<div class="breakdown-item total">
+								<span class="breakdown-label">Total Transportation Cost</span>
+								<span class="breakdown-amount" id="transport-total">₹0</span>
+							</div>
+						</div>
+					</div>
+					
+					<div class="final-summary">
+						<h3>Final Investment Summary</h3>
+						<div class="breakdown-items" id="final-summary-items">
+							<div class="breakdown-item">
+								<span class="breakdown-label">Production Cost</span>
+								<span class="breakdown-amount" id="final-production">₹0</span>
+							</div>
+							<div class="breakdown-item">
+								<span class="breakdown-label">Transportation Cost</span>
+								<span class="breakdown-amount" id="final-transport">₹0</span>
+							</div>
+							<div class="breakdown-item grand-total">
+								<span class="breakdown-label">Total Investment</span>
+								<span class="breakdown-amount" id="final-total">₹0</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+
+
+		<section id="contact" class="section alt">
+			<div class="container">
+				<h2 class="section-title">Contact us</h2>
+				<form id="contact-form" class="form" novalidate>
+					<div class="form-row">
+						<label for="name">Name</label>
+						<input id="name" name="name" required placeholder="Your full name">
+					</div>
+					<div class="form-row">
+						<label for="email">Email</label>
+						<input id="email" name="email" type="email" required placeholder="you@example.com">
+					</div>
+					<div class="form-row">
+						<label for="message">Message</label>
+						<textarea id="message" name="message" rows="4" required placeholder="How can we help?"></textarea>
+					</div>
+					<button type="submit" class="btn primary">Send message</button>
+					<p class="form-note" id="contact-message" role="status" aria-live="polite"></p>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-row">
+			<span>© <span id="year"></span> Phasal.ai</span>
+			<a href="#home" class="top-link">Back to top ↑</a>
+		</div>
+	</footer>
+
+	<script src="app.js" defer></script>
+</body>
+</html>
+
